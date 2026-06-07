@@ -90,7 +90,7 @@ export interface Exercise {
   content: {
     options?: string[];
     pairs?: { left: string; right: string }[];
-    words?: string[];
+    words?: (string | { id?: string | number; text?: string; word?: string; originalIndex?: number; index?: number })[];
     passage?: string;
     prompt?: string;
   } | null;

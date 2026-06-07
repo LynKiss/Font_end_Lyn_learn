@@ -27,7 +27,7 @@ export function ExerciseCard({
   const [result, setResult] = useState<AttemptResult | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [text, setText] = useState('');
-  const [order, setOrder] = useState<number[]>([]);
+  const [order, setOrder] = useState<string[]>([]);
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +36,29 @@ export function ExerciseCard({
   const words = exercise.content?.words ?? [];
   const matchPairs = exercise.content?.pairs ?? [];
   const shuffledRights = useMemo(() => [...matchPairs].sort((a, b) => a.right.localeCompare(b.right)), [matchPairs]);
+  const reorderTokens = useMemo(
+    () =>
+      words.map((item, index) => {
+        if (typeof item === 'string') {
+          return {
+            id: `${index}:${item}`,
+            text: item,
+            originalIndex: index,
+          };
+        }
+        const text = item.text ?? item.word ?? String(item.id ?? index);
+        return {
+          id: String(item.id ?? `${index}:${text}`),
+          text,
+          originalIndex: item.originalIndex ?? item.index ?? index,
+        };
+      }),
+    [words],
+  );
+  const reorderTokenById = useMemo(
+    () => new Map(reorderTokens.map((token) => [token.id, token])),
+    [reorderTokens],
+  );
 
   async function submitAnswer(answer: Record<string, unknown>, selectedIndex?: number) {
     if (selectedIndex !== undefined) setSelected(selectedIndex);
@@ -158,22 +181,31 @@ export function ExerciseCard({
       {exercise.type === 'reorder' && (
         <div className="mt-4 space-y-3">
           <div className="flex flex-wrap gap-2">
-            {words.map((word, index) => (
+            {reorderTokens.map((token) => (
               <button
-                key={`${word}-${index}`}
-                disabled={!canAnswer || order.includes(index) || !!result}
-                onClick={() => setOrder((prev) => [...prev, index])}
+                key={token.id}
+                disabled={!canAnswer || order.includes(token.id) || !!result}
+                onClick={() => setOrder((prev) => [...prev, token.id])}
                 className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold disabled:opacity-40"
               >
-                {word}
+                {token.text}
               </button>
             ))}
           </div>
           <div className="min-h-12 rounded-md bg-slate-50 p-3 text-sm text-slate-700">
-            {order.map((index) => words[index]).join(' ') || t.exercise.selectedWords}
+            {order.map((id) => reorderTokenById.get(id)?.text).filter(Boolean).join(' ') || t.exercise.selectedWords}
           </div>
           <div className="flex gap-2">
-            <Button disabled={!canAnswer || !!result || order.length === 0} onClick={() => submitAnswer({ order })}>
+            <Button
+              disabled={!canAnswer || !!result || order.length === 0}
+              onClick={() =>
+                submitAnswer({
+                  order: order
+                    .map((id) => reorderTokenById.get(id)?.originalIndex)
+                    .filter((index): index is number => typeof index === 'number'),
+                })
+              }
+            >
               {t.exercise.submitOrder}
             </Button>
             <Button type="button" variant="secondary" onClick={() => setOrder([])} disabled={!!result}>
