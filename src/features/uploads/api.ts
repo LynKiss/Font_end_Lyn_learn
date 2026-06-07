@@ -4,7 +4,10 @@ export interface UploadedAsset {
   url: string;
   mimeType: string;
   size: number;
-  kind: 'audio' | 'image';
+  kind: 'audio' | 'image' | 'video';
+  provider?: 'local' | 'cloudinary';
+  publicId?: string;
+  resourceType?: string;
 }
 
 export const uploadsApi = {
