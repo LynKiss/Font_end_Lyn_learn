@@ -294,6 +294,14 @@ export function ExerciseCard({
           <p className="font-semibold">
             {result.isCorrect ? t.exercise.correct : t.exercise.incorrect} ({result.score}/{result.maxScore})
           </p>
+          {!result.isCorrect && result.normalizedAnswer && (
+            <p className="mt-1 text-xs">
+              {t.exercise.answer}: <span className="font-semibold">{result.normalizedAnswer}</span>
+            </p>
+          )}
+          {result.explanation && (
+            <p className="mt-1 text-xs text-slate-600">{result.explanation}</p>
+          )}
           {!compact && (
             <button onClick={resetLocal} className="mt-2 text-xs font-semibold underline">
               {t.common.retry}

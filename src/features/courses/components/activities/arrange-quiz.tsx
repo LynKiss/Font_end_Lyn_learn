@@ -84,18 +84,18 @@ export function ArrangeQuiz({
       <div className="flex items-center gap-4">
         <button onClick={onExit} className="text-2xl text-slate-400 hover:text-slate-700">✕</button>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-indigo-500" style={{ width: `${Math.round((idx / items.length) * 100)}%` }} />
+          <div className="h-full rounded-full bg-blue-500" style={{ width: `${Math.round((idx / items.length) * 100)}%` }} />
         </div>
         <span className="text-sm font-bold text-slate-500">{idx + 1}/{items.length}</span>
       </div>
 
-      <p className="mt-6 text-sm font-semibold text-indigo-600">{t.player.qArrangePrompt}</p>
+      <p className="mt-6 text-sm font-semibold text-blue-600">{t.player.qArrangePrompt}</p>
 
       {/* Dòng câu đang ghép */}
       <div className="mt-3 flex min-h-14 flex-wrap gap-2 rounded-xl border-2 border-dashed border-slate-300 p-3">
         {order.map((tid, pos) => (
           <button key={tid} disabled={checked} onClick={() => setOrder((o) => o.filter((_, p) => p !== pos))}
-            className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-800">
+            className="rounded-lg border border-blue-300 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800">
             {tokens[tid].w}
           </button>
         ))}

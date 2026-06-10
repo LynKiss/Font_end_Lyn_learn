@@ -476,8 +476,8 @@ function ExerciseInline({ item, onRefresh }: { item: NonNullable<Lesson['exercis
         className="rounded-md border border-slate-300 px-2 py-1 text-sm"
       />
       <div className="flex gap-2">
-        <Button variant="secondary" onClick={async () => { await adminCoursesApi.updateExercise(item.id, { orderIndex: item.orderIndex - 1 }); await onRefresh(); }}>
-          Up
+        <Button variant="secondary" aria-label="Move up" onClick={async () => { await adminCoursesApi.updateExercise(item.id, { orderIndex: item.orderIndex - 1 }); await onRefresh(); }}>
+          ↑
         </Button>
         <Button variant="secondary" onClick={async () => { await adminCoursesApi.removeExercise(item.id); await onRefresh(); }}>
           {t.common.delete}
@@ -513,8 +513,8 @@ function OrderButtons({
 }) {
   return (
     <div className="flex gap-1">
-      <Button variant="secondary" disabled={index <= 0} onClick={() => onMove(index - 1)}>Up</Button>
-      <Button variant="secondary" disabled={index >= count - 1} onClick={() => onMove(index + 1)}>Down</Button>
+      <Button variant="secondary" aria-label="Move up" disabled={index <= 0} onClick={() => onMove(index - 1)}>↑</Button>
+      <Button variant="secondary" aria-label="Move down" disabled={index >= count - 1} onClick={() => onMove(index + 1)}>↓</Button>
     </div>
   );
 }

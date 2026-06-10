@@ -153,29 +153,35 @@ export function LessonView({ lessonId }: { lessonId: string }) {
     (w) => w.example && w.example.replace(/[.,!?]/g, '').trim().split(/\s+/).length >= 3,
   );
   const activities = [
-    { key: 'vocab', icon: '📖', label: t.player.actVocab, available: vocab.length > 0 },
-    { key: 'quick', icon: '⚡', label: t.player.actQuickMemorize, available: vocab.length > 0 },
-    { key: 'flashcard', icon: '📇', label: t.player.actFlashcard, available: vocab.length > 0 },
-    { key: 'grammar', icon: '📘', label: t.player.actGrammar, available: (c.grammarNotes?.length ?? 0) > 0 || (c.commonMistakes?.length ?? 0) > 0 },
-    { key: 'listen', icon: '🎧', label: t.player.actListen, available: vocab.length >= 3 },
-    { key: 'truefalse', icon: '⚖️', label: t.player.actTrueFalse, available: vocab.length >= 2 },
-    { key: 'tfsentence', icon: '📝', label: t.player.actTfSentence, available: withExample.length >= 2 },
-    { key: 'fill', icon: '✏️', label: t.player.actFill, available: withExample.length >= 2 },
-    { key: 'match', icon: '🔗', label: t.player.actMatch, available: vocab.length >= 2 },
-    { key: 'arrange', icon: '🧩', label: t.player.actArrange, available: arrangeable.length >= 1 },
-    { key: 'translate', icon: '🌐', label: t.player.actTranslate, available: vocab.length > 0 },
-    { key: 'dialogue', icon: '💬', label: t.player.actDialogue, available: (c.dialogues?.length ?? 0) > 0 },
-    { key: 'reading', icon: '📰', label: t.player.actReading, available: (c.readingPassages?.length ?? 0) > 0 || (c.blocks?.length ?? 0) > 0 },
-    { key: 'practice', icon: '🎯', label: t.player.actPractice, available: exercises.length > 0 },
-    { key: 'test', icon: '🏆', label: t.player.actTest, available: vocab.length >= 3 },
+    { key: 'vocab', phase: 'learn', icon: '📖', label: t.player.actVocab, available: vocab.length > 0 },
+    { key: 'quick', phase: 'learn', icon: '⚡', label: t.player.actQuickMemorize, available: vocab.length > 0 },
+    { key: 'flashcard', phase: 'learn', icon: '📇', label: t.player.actFlashcard, available: vocab.length > 0 },
+    { key: 'grammar', phase: 'learn', icon: '📘', label: t.player.actGrammar, available: (c.grammarNotes?.length ?? 0) > 0 || (c.commonMistakes?.length ?? 0) > 0 },
+    { key: 'dialogue', phase: 'learn', icon: '💬', label: t.player.actDialogue, available: (c.dialogues?.length ?? 0) > 0 },
+    { key: 'reading', phase: 'learn', icon: '📰', label: t.player.actReading, available: (c.readingPassages?.length ?? 0) > 0 || (c.blocks?.length ?? 0) > 0 },
+    { key: 'listen', phase: 'practice', icon: '🎧', label: t.player.actListen, available: vocab.length >= 3 },
+    { key: 'truefalse', phase: 'practice', icon: '⚖️', label: t.player.actTrueFalse, available: vocab.length >= 2 },
+    { key: 'tfsentence', phase: 'practice', icon: '📝', label: t.player.actTfSentence, available: withExample.length >= 2 },
+    { key: 'fill', phase: 'practice', icon: '✏️', label: t.player.actFill, available: withExample.length >= 2 },
+    { key: 'match', phase: 'practice', icon: '🔗', label: t.player.actMatch, available: vocab.length >= 2 },
+    { key: 'arrange', phase: 'practice', icon: '🧩', label: t.player.actArrange, available: arrangeable.length >= 1 },
+    { key: 'translate', phase: 'practice', icon: '🌐', label: t.player.actTranslate, available: vocab.length > 0 },
+    { key: 'practice', phase: 'practice', icon: '🎯', label: t.player.actPractice, available: exercises.length > 0 },
+    { key: 'test', phase: 'review', icon: '🏆', label: t.player.actTest, available: vocab.length >= 3 },
   ].filter((a) => a.available);
+
+  const phases: { id: string; label: string; desc: string; tone: string }[] = [
+    { id: 'learn', label: t.player.stepLearn, desc: t.player.stepLearnDesc, tone: 'bg-blue-700' },
+    { id: 'practice', label: t.player.stepPractice, desc: t.player.stepPracticeDesc, tone: 'bg-teal-700' },
+    { id: 'review', label: t.player.stepReview, desc: t.player.stepReviewDesc, tone: 'bg-amber-600' },
+  ];
 
   // ===== Màn hoàn thành luyện tập =====
   if (view === 'done') {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} className="mx-auto max-w-md py-10 text-center">
         <motion.div initial={{ rotate: -10, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 200, delay: 0.1 }}
-          className={`mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br text-5xl shadow-lg ${failed ? 'from-rose-400 to-red-500' : 'from-emerald-400 to-teal-500'}`}>
+          className={`mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br text-5xl shadow-lg ${failed ? 'from-red-400 to-red-500' : 'from-emerald-400 to-teal-500'}`}>
           {failed ? '😵' : '🎉'}
         </motion.div>
         <h1 className="mt-6 text-3xl font-black text-slate-950">{failed ? t.player.outOfHeartsTitle : t.player.finishTitle}</h1>
@@ -217,7 +223,7 @@ export function LessonView({ lessonId }: { lessonId: string }) {
           <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
             <motion.div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500" animate={{ width: `${progressPct}%` }} transition={{ duration: 0.4 }} />
           </div>
-          <span className="flex items-center gap-1 text-lg font-bold text-rose-500">❤️ <span className="text-sm text-slate-600">{hearts}</span></span>
+          <span className="flex items-center gap-1 text-lg font-bold text-red-500">❤️ <span className="text-sm text-slate-600">{hearts}</span></span>
         </div>
         <div className="mt-2 flex items-center justify-between">
           <span className="text-sm font-bold text-slate-400">{step + 1}/{exercises.length}</span>
@@ -436,37 +442,59 @@ export function LessonView({ lessonId }: { lessonId: string }) {
   // ===== HUB =====
   return (
     <div className="mx-auto max-w-3xl">
-      <header className="overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 p-6 text-white shadow-lg">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-200">{lesson.lessonType}</p>
+      <header className="overflow-hidden rounded-2xl bg-gradient-to-br from-blue-700 to-teal-700 p-6 text-white shadow-lg">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-100">{lesson.lessonType}</p>
         <h1 className="mt-2 text-3xl font-black">{lesson.title}</h1>
-        {(lesson.description || c.intro) && <p className="mt-2 text-indigo-100">{lesson.description ?? c.intro}</p>}
+        {(lesson.description || c.intro) && <p className="mt-2 text-blue-50">{lesson.description ?? c.intro}</p>}
         {user && (
-          <p className="mt-3 text-sm font-semibold text-rose-200">
+          <p className="mt-3 text-sm font-semibold text-rose-100">
             ❤️ {hearts}/5
-            {hearts < 5 && nextRegen > 0 && <span className="ml-1 font-normal text-indigo-200">({t.daily.regenIn} ~{Math.ceil(nextRegen / 60)}′)</span>}
+            {hearts < 5 && nextRegen > 0 && <span className="ml-1 font-normal text-blue-100">({t.daily.regenIn} ~{Math.ceil(nextRegen / 60)}′)</span>}
           </p>
         )}
       </header>
 
-      <h2 className="mt-6 font-bold text-slate-950">{t.player.lessonActivities}</h2>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        {activities.map((a) => {
-          const done = visited.has(a.key) || (a.key === 'practice' && false);
+      <div className="mt-6 space-y-7">
+        {phases.map((ph, pi) => {
+          const items = activities.filter((a) => a.phase === ph.id);
+          if (items.length === 0) return null;
+          const doneCount = items.filter((a) => visited.has(a.key)).length;
           return (
-            <button
-              key={a.key}
-              onClick={() => (a.key === 'practice' ? startPractice() : setView(a.key as View))}
-              className={`flex items-center gap-4 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md ${
-                done ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white'
-              }`}
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-2xl">{a.icon}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-slate-900">{a.label}</span>
-                {done && <span className="text-xs font-semibold text-emerald-600">✓ {t.player.activityDone}</span>}
-              </span>
-              <span className="text-slate-300">›</span>
-            </button>
+            <section key={ph.id}>
+              <div className="flex items-center gap-3">
+                <span className={`flex h-8 w-8 items-center justify-center rounded-md text-sm font-black text-white ${ph.tone}`}>
+                  {pi + 1}
+                </span>
+                <div className="min-w-0">
+                  <h2 className="font-bold text-slate-950">{ph.label}</h2>
+                  <p className="text-xs text-slate-500">{ph.desc}</p>
+                </div>
+                <span className="ml-auto text-xs font-semibold text-slate-400">
+                  {doneCount}/{items.length}
+                </span>
+              </div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {items.map((a) => {
+                  const done = visited.has(a.key);
+                  return (
+                    <button
+                      key={a.key}
+                      onClick={() => (a.key === 'practice' ? startPractice() : setView(a.key as View))}
+                      className={`group flex items-center gap-4 rounded-lg border p-4 text-left transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md ${
+                        done ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white'
+                      }`}
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xl">{a.icon}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold text-slate-900">{a.label}</span>
+                        {done && <span className="text-xs font-semibold text-emerald-600">✓ {t.player.activityDone}</span>}
+                      </span>
+                      <span className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
           );
         })}
       </div>
@@ -509,7 +537,7 @@ function QuickMemorize({
       <Card className="mt-8 p-8 text-center">
         <p className="text-4xl font-black text-slate-950">{w.word}</p>
         <div className="mt-2 flex items-center justify-center gap-2">
-          {w.phonetic && <span className="text-lg text-violet-600">{w.phonetic}</span>}
+          {w.phonetic && <span className="text-lg text-blue-600">{w.phonetic}</span>}
           <SpeakButton text={w.word} lang="en" className="text-xl" />
         </div>
         <p className="mt-4 text-xl font-semibold text-slate-800">{w.meaning}</p>

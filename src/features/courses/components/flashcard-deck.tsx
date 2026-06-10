@@ -58,11 +58,11 @@ export function FlashcardDeck({
   if (done) {
     return (
       <div className="mx-auto max-w-md py-10 text-center">
-        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-fuchsia-500 text-5xl shadow-lg">
+        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-teal-500 text-5xl shadow-lg">
           📇
         </div>
         <h1 className="mt-6 text-3xl font-black text-slate-950">{t.player.fcDoneTitle}</h1>
-        <p className="mt-3 text-lg font-bold text-violet-700">
+        <p className="mt-3 text-lg font-bold text-blue-700">
           {t.player.fcKnownLabel}: {known}/{cards.length}
         </p>
         <div className="mt-8 flex flex-col gap-3">
@@ -83,7 +83,7 @@ export function FlashcardDeck({
         </button>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500"
+            className="h-full rounded-full bg-gradient-to-r from-blue-500 to-teal-500"
             animate={{ width: `${progress}%` }}
           />
         </div>
@@ -106,7 +106,7 @@ export function FlashcardDeck({
               {!flipped ? (
                 <div className="[backface-visibility:hidden]">
                   <p className="text-5xl font-black text-slate-950">{card.word}</p>
-                  {card.phonetic && <p className="mt-3 text-xl text-violet-600">{card.phonetic}</p>}
+                  {card.phonetic && <p className="mt-3 text-xl text-blue-600">{card.phonetic}</p>}
                   <div className="mt-4">
                     <SpeakButton text={card.word} lang={lang} className="text-2xl" />
                   </div>
@@ -115,7 +115,7 @@ export function FlashcardDeck({
               ) : (
                 <div className="[transform:rotateY(180deg)] [backface-visibility:hidden]">
                   {card.partOfSpeech && (
-                    <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                       {card.partOfSpeech}
                     </span>
                   )}

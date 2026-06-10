@@ -27,7 +27,7 @@ export function CourseCard({ course }: { course: Course }) {
         <p className="mt-1 line-clamp-2 text-sm text-slate-600">
           {course.description ?? t.courses.noDescription}
         </p>
-        <span className="mt-4 inline-block text-sm font-medium text-indigo-600">
+        <span className="mt-4 inline-block text-sm font-medium text-blue-600">
           {t.courses.openCourse}
         </span>
       </Link>

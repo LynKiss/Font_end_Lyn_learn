@@ -22,4 +22,6 @@ export interface AttemptResult {
   score: number;
   maxScore: number;
   autoGraded: boolean;
+  explanation?: string | null;
+  normalizedAnswer?: string | null;
 }

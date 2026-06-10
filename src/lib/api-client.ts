@@ -11,6 +11,9 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    public code?: string,
+    public details?: unknown,
+    public traceId?: string,
   ) {
     super(message);
   }
@@ -43,8 +46,18 @@ export async function apiRequest<T>(
   const data = res.status === 204 ? null : await res.json().catch(() => null);
 
   if (!res.ok) {
-    const raw = (data?.message as string | string[]) ?? 'Đã có lỗi xảy ra';
-    throw new ApiError(res.status, Array.isArray(raw) ? raw[0] : raw);
+    // Format mới: { error: { code, message, details, traceId } }; fallback định dạng cũ.
+    const err = (data?.error ?? data) as
+      | { code?: string; message?: string | string[]; details?: unknown; traceId?: string }
+      | null;
+    const raw = err?.message ?? 'Đã có lỗi xảy ra';
+    throw new ApiError(
+      res.status,
+      Array.isArray(raw) ? raw[0] : raw,
+      err?.code,
+      err?.details,
+      err?.traceId,
+    );
   }
   return data as T;
 }

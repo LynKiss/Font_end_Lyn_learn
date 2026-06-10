@@ -192,7 +192,7 @@ export default function WritingPage() {
                       </p>
                     </div>
                   )}
-                  <FeedbackJson value={selected.feedback.feedback} title={t.writing.nextSteps} />
+                  <FeedbackDetail value={selected.feedback.feedback} t={t} />
                 </>
               ) : (
                 <p className="mt-4 text-sm text-slate-300">
@@ -207,14 +207,74 @@ export default function WritingPage() {
   );
 }
 
-function FeedbackJson({ value, title }: { value: unknown; title: string }) {
+function FeedbackDetail({
+  value,
+  t,
+}: {
+  value: unknown;
+  t: ReturnType<typeof useI18n>['t'];
+}) {
   if (!value) return null;
+  const obj =
+    value && typeof value === 'object' ? (value as Record<string, unknown>) : null;
+  const errors = (Array.isArray(obj?.feedback)
+    ? obj!.feedback
+    : Array.isArray(obj?.errors)
+      ? obj!.errors
+      : []) as unknown[];
+  const nextSteps = (Array.isArray(obj?.nextSteps) ? obj!.nextSteps : []) as unknown[];
+
+  // Không nhận diện được cấu trúc → hiển thị dạng văn bản gọn.
+  if (errors.length === 0 && nextSteps.length === 0) {
+    const raw = (obj?.rawFeedback as string) ?? (typeof value === 'string' ? value : null);
+    if (!raw) return null;
+    return (
+      <div className="mt-4 rounded-md bg-white/10 p-3 text-sm leading-6 text-slate-100">
+        {raw}
+      </div>
+    );
+  }
+
   return (
-    <div className="mt-4 rounded-md bg-white/10 p-3">
-      <p className="text-xs font-semibold text-slate-200">{title}</p>
-      <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap text-xs leading-5 text-slate-100">
-        {typeof value === 'string' ? value : JSON.stringify(value, null, 2)}
-      </pre>
-    </div>
+    <>
+      {errors.length > 0 && (
+        <div className="mt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">
+            {t.writing.errorsTitle}
+          </p>
+          <div className="mt-2 space-y-2">
+            {errors.map((e, i) => {
+              const it = (e && typeof e === 'object' ? e : {}) as Record<string, unknown>;
+              const original = String(it.original ?? it.wrong ?? '');
+              const suggestion = String(it.suggestion ?? it.correct ?? '');
+              const explanation = String(it.explanation ?? it.note ?? (typeof e === 'string' ? e : ''));
+              return (
+                <div key={i} className="rounded-md bg-white/10 p-3 text-sm">
+                  {original && (
+                    <p className="text-red-300 line-through">{original}</p>
+                  )}
+                  {suggestion && (
+                    <p className="font-semibold text-emerald-300">{suggestion}</p>
+                  )}
+                  {explanation && <p className="mt-1 text-slate-200">{explanation}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {nextSteps.length > 0 && (
+        <div className="mt-4 rounded-md bg-white/10 p-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">
+            {t.writing.nextSteps}
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-100">
+            {nextSteps.map((s, i) => (
+              <li key={i}>{String(s)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   );
 }

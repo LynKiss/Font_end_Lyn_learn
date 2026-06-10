@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useState } from 'react';
-import { adminApi } from '@/features/admin/api';
+import { adminApi, type ContentHealth } from '@/features/admin/api';
 import { Card, Spinner } from '@/components/ui';
 import type { AdminStats } from '@/features/admin/types';
 import { useI18n } from '@/i18n';
@@ -15,9 +15,11 @@ const AdminOrbitScene = dynamic(() => import('@/components/three/admin-orbit-sce
 export default function AdminOverviewPage() {
   const { t } = useI18n();
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [health, setHealth] = useState<ContentHealth | null>(null);
 
   useEffect(() => {
     adminApi.stats().then(setStats).catch(() => {});
+    adminApi.contentHealth().then(setHealth).catch(() => {});
   }, []);
 
   const publishRate = useMemo(() => {
@@ -33,7 +35,7 @@ export default function AdminOverviewPage() {
     { label: t.common.publish, value: stats.publishedCourses, tone: 'from-teal-700 to-emerald-500' },
     { label: t.common.preview, value: stats.draftCourses, tone: 'from-amber-600 to-orange-500' },
     { label: t.lesson.exercises, value: stats.totalLessons, tone: 'from-sky-700 to-cyan-500' },
-    { label: t.dashboard.progress, value: stats.totalEnrollments, tone: 'from-indigo-700 to-blue-500' },
+    { label: t.dashboard.progress, value: stats.totalEnrollments, tone: 'from-blue-700 to-blue-500' },
   ];
 
   return (
@@ -99,8 +101,53 @@ export default function AdminOverviewPage() {
           </div>
         </Card>
       </div>
+
+      {health && (
+        <Card className="mt-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-semibold text-slate-950">{t.admin.contentHealth}</h2>
+            <span
+              className={`rounded-md px-2 py-1 text-xs font-bold ${
+                health.totalIssues === 0
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : 'bg-amber-50 text-amber-700'
+              }`}
+            >
+              {health.totalIssues} {t.admin.healthIssues}
+            </span>
+          </div>
+          {health.checks.every((c) => c.count === 0) ? (
+            <p className="mt-3 text-sm text-emerald-700">{t.admin.healthAllGood}</p>
+          ) : (
+            <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {health.checks
+                .filter((c) => c.count > 0)
+                .sort((a, b) => sev(b.severity) - sev(a.severity))
+                .map((c) => (
+                  <div
+                    key={c.key}
+                    className="flex items-center justify-between rounded-md border border-slate-200 bg-slate-50 px-3 py-2"
+                  >
+                    <span className="flex items-center gap-2 text-sm text-slate-700">
+                      <span className={`h-2 w-2 rounded-full ${dot(c.severity)}`} />
+                      {(t.admin.health as Record<string, string>)[c.key] ?? c.key}
+                    </span>
+                    <span className="font-bold text-slate-950">{c.count}</span>
+                  </div>
+                ))}
+            </div>
+          )}
+        </Card>
+      )}
     </main>
   );
+}
+
+function sev(s: string) {
+  return s === 'high' ? 3 : s === 'medium' ? 2 : 1;
+}
+function dot(s: string) {
+  return s === 'high' ? 'bg-red-500' : s === 'medium' ? 'bg-amber-500' : 'bg-slate-400';
 }
 
 function Signal({ label, value }: { label: string; value: string }) {

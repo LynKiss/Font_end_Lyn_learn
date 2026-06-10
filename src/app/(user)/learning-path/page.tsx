@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { learningPathApi, type LearningPath } from '@/features/learning-path/api';
 import { Button, Card, Badge } from '@/components/ui';
+import { PersonalizedReview } from '@/features/personalization/components/personalized-review';
+import { PathLadder } from '@/features/learning-path/components/path-ladder';
 import { useI18n } from '@/i18n';
 
 const languages = [
@@ -118,7 +120,8 @@ export default function LearningPathPage() {
           </Card>
         </aside>
 
-        <section>
+        <section className="space-y-5">
+          <PersonalizedReview />
           {path ? (
             <>
               <Card className="bg-slate-950 text-white">
@@ -135,31 +138,24 @@ export default function LearningPathPage() {
                 <div className="mt-5 h-2 rounded-full bg-white/10">
                   <div className="h-full rounded-full bg-teal-400" style={{ width: `${percent}%` }} />
                 </div>
+                {(path.meta?.reviewDueCount || path.meta?.weakSkills?.length) && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {path.meta?.reviewDueCount ? (
+                      <span className="rounded-md bg-amber-400/20 px-2 py-1 text-xs font-semibold text-amber-200">
+                        {path.meta.reviewDueCount} {t.path.reviewDue}
+                      </span>
+                    ) : null}
+                    {path.meta?.weakSkills?.map((s) => (
+                      <span key={s} className="rounded-md bg-white/10 px-2 py-1 text-xs font-semibold text-slate-200">
+                        {(t.personalization.skills as Record<string, string>)[s] ?? s}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </Card>
 
-              <div className="mt-5 space-y-3">
-                {path.items?.map((item, i) => (
-                  <Link
-                    key={item.id}
-                    href={`/lessons/${item.lesson.id}`}
-                    className={`group grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:grid-cols-[48px_minmax(0,1fr)_auto] ${
-                      item.status === 'locked' ? 'opacity-65' : ''
-                    }`}
-                  >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-md bg-slate-100 text-sm font-bold text-slate-600">
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-semibold text-slate-950">
-                        {item.lesson.title}
-                      </span>
-                      <span className="mt-1 block text-sm text-slate-500">
-                        {item.recommendedReason ?? t.dashboard.continuePathDesc}
-                      </span>
-                    </span>
-                    <Badge>{statusLabel(t, item.status)}</Badge>
-                  </Link>
-                ))}
+              <div className="mt-5">
+                <PathLadder items={path.items ?? []} />
               </div>
             </>
           ) : (
@@ -174,11 +170,4 @@ export default function LearningPathPage() {
       </div>
     </main>
   );
-}
-
-function statusLabel(t: ReturnType<typeof useI18n>['t'], status: string) {
-  if (status === 'available') return t.path.available;
-  if (status === 'locked') return t.path.locked;
-  if (status === 'completed') return t.path.completed;
-  return status;
 }

@@ -12,6 +12,7 @@ import {
 } from '@/features/gamification/api';
 import { learningPathApi, type LearningPath } from '@/features/learning-path/api';
 import { srsApi, type SavedVocabulary } from '@/features/srs/api';
+import { WeakSpots } from '@/features/personalization/components/weak-spots';
 import { Reveal } from '@/components/ui';
 
 export default function DashboardPage() {
@@ -189,6 +190,12 @@ export default function DashboardPage() {
           </section>
         </Reveal>
       </div>
+
+      <Reveal delay={0.16}>
+        <div className="mt-8">
+          <WeakSpots />
+        </div>
+      </Reveal>
     </main>
   );
 }

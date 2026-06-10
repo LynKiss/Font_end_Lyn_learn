@@ -1,129 +1,291 @@
 'use client';
 
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Mic,
+  PenLine,
+  Layers,
+  Route,
+  FolderTree,
+  FileText,
+  ListChecks,
+  Flame,
+  Trophy,
+  ArrowRight,
+} from 'lucide-react';
 import { HeroCanvas } from '@/components/three/hero-canvas';
-import { Reveal, TiltCard, LanguageSwitcher } from '@/components/ui';
+import { Navbar } from '@/layouts/navbar';
+import { Reveal, TiltCard } from '@/components/ui';
 import { useI18n } from '@/i18n';
 
-const featureTokens = ['SP', 'WR', 'SR', 'PT', 'XP', 'CM'];
+const bandIcons = [Mic, PenLine, Layers, Route];
 
 export default function HomePage() {
   const { t } = useI18n();
+
   return (
-    <main className="flex flex-1 flex-col">
-      <section className="relative isolate overflow-hidden px-6 py-8 lg:min-h-[92vh]">
-        <div className="absolute right-6 top-6 z-20">
-          <LanguageSwitcher />
-        </div>
-        <div className="mx-auto grid min-h-[86vh] max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(420px,1.1fr)]">
-          <div className="relative z-10 pt-16 lg:pt-0">
+    <>
+      <Navbar />
+      <main className="flex flex-1 flex-col">
+        {/* ===== HERO ===== */}
+        <section className="mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(440px,1.05fr)] lg:py-24">
+          <div>
             <Reveal>
-              <span className="inline-flex rounded-md border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-800">
+              <span className="inline-flex items-center gap-2 rounded-md border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-800">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                 {t.landing.badge}
               </span>
             </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl font-black leading-[1.08] text-slate-950 sm:text-6xl">
+            <Reveal delay={0.06}>
+              <h1 className="mt-6 text-[2.5rem] font-black leading-[1.1] text-slate-950 sm:text-5xl lg:text-6xl">
                 {t.landing.heroTitle}
               </h1>
             </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+            <Reveal delay={0.12}>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
                 {t.landing.heroSubtitle}
               </p>
             </Reveal>
-            <Reveal delay={0.24}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Reveal delay={0.18}>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/register"
-                  className="glow-hover rounded-md bg-blue-700 px-7 py-3.5 font-semibold text-white"
+                  className="inline-flex items-center gap-2 rounded-md bg-blue-700 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-blue-800"
                 >
                   {t.landing.start}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
                 <Link
-                  href="/login"
-                  className="rounded-md border border-slate-300 bg-white px-7 py-3.5 font-semibold text-slate-700 hover:bg-slate-50"
+                  href="/courses"
+                  className="rounded-md border border-slate-300 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
-                  {t.landing.signin}
+                  {t.landing.viewCourses}
                 </Link>
               </div>
             </Reveal>
+            <Reveal delay={0.24}>
+              <dl className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-4">
+                {t.landing.metrics.map(([value, label]) => (
+                  <div key={label} className="bg-white px-4 py-3">
+                    <dt className="text-lg font-black text-slate-950">{value}</dt>
+                    <dd className="mt-0.5 text-xs leading-4 text-slate-500">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
 
-          <Reveal delay={0.12}>
-            <div className="relative min-h-[520px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+          {/* 3D stage + floating panels */}
+          <Reveal delay={0.1}>
+            <div className="hero-stage relative min-h-[420px] overflow-hidden rounded-2xl border border-slate-200 shadow-sm sm:min-h-[480px] lg:min-h-[560px]">
               <HeroCanvas />
-              <div className="absolute bottom-5 left-5 right-5 z-10 rounded-lg border border-slate-200 bg-white/88 p-4 shadow-sm backdrop-blur">
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  {['AI', 'SRS', 'CMS'].map((label) => (
-                    <div key={label} className="rounded-md bg-slate-50 p-3">
-                      <p className="text-xs font-semibold text-slate-500">{label}</p>
-                      <p className="mt-1 text-lg font-black text-slate-950">Live</p>
-                    </div>
-                  ))}
+
+              <FloatPanel className="left-4 top-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  {t.landing.panelPath}
+                </p>
+                <p className="mt-1 text-sm font-bold text-slate-900">
+                  {t.landing.panelPathValue}
+                </p>
+                <div className="mt-2 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-full w-2/3 rounded-full bg-blue-600" />
                 </div>
-              </div>
+              </FloatPanel>
+
+              <FloatPanel className="right-4 top-12">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  {t.landing.panelScore}
+                </p>
+                <p className="mt-1 text-2xl font-black text-teal-700">
+                  8.6<span className="text-sm font-bold text-slate-400">/10</span>
+                </p>
+              </FloatPanel>
+
+              <FloatPanel className="bottom-5 left-6">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  {t.landing.panelDue}
+                </p>
+                <p className="mt-1 text-sm font-bold text-slate-900">
+                  18 <span className="font-normal text-slate-500">SRS</span>
+                </p>
+              </FloatPanel>
             </div>
           </Reveal>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <Reveal>
-          <h2 className="text-center text-3xl font-bold text-slate-950 sm:text-4xl">
-            {t.landing.featuresTitle}
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {t.landing.features.map(([title, desc], i) => (
-            <Reveal key={title} delay={i * 0.04}>
-              <TiltCard className="h-full rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-blue-50 text-xs font-black text-blue-800">
-                  {featureTokens[i]}
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-slate-950">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+        {/* ===== LEARNING SYSTEM ===== */}
+        <section id="features" className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-20">
+          <SectionHead title={t.landing.systemTitle} subtitle={t.landing.systemSubtitle} />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {t.landing.bands.map(([title, desc], i) => {
+              const Icon = bandIcons[i] ?? Layers;
+              return (
+                <Reveal key={title} delay={i * 0.05}>
+                  <TiltCard className="flex h-full items-start gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-700">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-slate-600">{desc}</p>
+                    </div>
+                  </TiltCard>
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
 
-      <section className="mx-auto w-full max-w-5xl px-6 pb-20">
-        <Reveal>
-          <h2 className="text-center text-3xl font-bold text-slate-950 sm:text-4xl">
-            {t.landing.stepsTitle}
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
-          {t.landing.steps.map(([title, desc], i) => (
-            <Reveal key={title} delay={i * 0.08}>
-              <div className="rounded-lg border border-slate-200 bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-slate-950 text-xl font-bold text-white">
-                  {i + 1}
-                </div>
-                <h3 className="mt-4 font-semibold text-slate-950">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
+        {/* ===== HOW DAILY LEARNING WORKS ===== */}
+        <section id="how" className="mx-auto w-full max-w-5xl scroll-mt-20 px-6 py-20">
+          <SectionHead title={t.landing.flowTitle} />
+          <div className="relative mt-12">
+            <div className="absolute inset-x-8 top-5 hidden h-0.5 bg-gradient-to-r from-blue-200 via-teal-200 to-amber-200 sm:block" />
+            <div className="grid gap-8 sm:grid-cols-4">
+              {t.landing.flow.map(([title, desc], i) => (
+                <Reveal key={title} delay={i * 0.08}>
+                  <div className="relative text-center">
+                    <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-md bg-blue-700 text-sm font-bold text-white ring-4 ring-slate-50">
+                      {i + 1}
+                    </div>
+                    <h3 className="mt-4 font-semibold text-slate-950">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-slate-600">{desc}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== FOR SERIOUS LEARNERS ===== */}
+        <section className="mx-auto w-full max-w-6xl px-6 py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <Reveal>
+              <div>
+                <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">
+                  {t.landing.learnersTitle}
+                </h2>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-slate-600">
+                  {t.landing.learnersSubtitle}
+                </p>
               </div>
             </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-6 pb-24">
-        <Reveal>
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-lg bg-slate-950 px-8 py-16 text-center text-white">
-            <h2 className="text-3xl font-bold sm:text-4xl">{t.landing.ctaTitle}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-slate-300">{t.landing.ctaSubtitle}</p>
-            <Link
-              href="/register"
-              className="mt-8 inline-block rounded-md bg-white px-8 py-3.5 font-semibold text-slate-950 transition hover:bg-slate-100"
-            >
-              {t.landing.ctaButton}
-            </Link>
+            <Reveal delay={0.1}>
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="grid grid-cols-2 gap-3">
+                  <PreviewStat icon={<Flame className="h-4 w-4 text-amber-500" />} label={t.dashboard.streak} value="12" />
+                  <PreviewStat icon={<Trophy className="h-4 w-4 text-blue-600" />} label={t.gamification.xp} value="2,480" />
+                </div>
+                <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    {t.dashboard.nextLesson}
+                  </p>
+                  <p className="mt-1 font-semibold text-slate-900">HSK 1 · 你好 nǐ hǎo</p>
+                </div>
+                <div className="mt-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    {t.path.weakSkills}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {['Tones', 'Listening', 'Characters'].map((s) => (
+                      <span key={s} className="rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-800">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
-      </section>
-    </main>
+        </section>
+
+        {/* ===== FOR CONTENT TEAMS ===== */}
+        <section className="mx-auto w-full max-w-6xl px-6 py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <Reveal delay={0.1} className="lg:order-2">
+              <div>
+                <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">
+                  {t.landing.adminTitle}
+                </h2>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-slate-600">
+                  {t.landing.adminSubtitle}
+                </p>
+              </div>
+            </Reveal>
+            <Reveal className="lg:order-1">
+              <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-3">
+                <CmsTile icon={<FolderTree className="h-5 w-5" />} label={t.landing.cmsCourseTree} />
+                <CmsTile icon={<FileText className="h-5 w-5" />} label={t.landing.cmsLessonEditor} />
+                <CmsTile icon={<ListChecks className="h-5 w-5" />} label={t.landing.cmsExercises} />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ===== FINAL CTA ===== */}
+        <section className="px-6 pb-24 pt-4">
+          <Reveal>
+            <div className="mx-auto max-w-4xl rounded-2xl bg-slate-950 px-8 py-16 text-center text-white">
+              <h2 className="text-3xl font-bold sm:text-4xl">{t.landing.ctaTitle}</h2>
+              <p className="mx-auto mt-4 max-w-xl text-slate-300">{t.landing.ctaSubtitle}</p>
+              <Link
+                href="/register"
+                className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-8 py-3.5 font-semibold text-slate-950 transition hover:bg-slate-100"
+              >
+                {t.landing.ctaButton}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </Reveal>
+        </section>
+      </main>
+    </>
+  );
+}
+
+function FloatPanel({ className = '', children }: { className?: string; children: ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.3 }}
+      className={`animate-floaty absolute z-10 rounded-lg border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-md backdrop-blur ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SectionHead({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <div className="text-center">
+      <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">{title}</h2>
+      {subtitle && <p className="mx-auto mt-3 max-w-2xl text-lg text-slate-600">{subtitle}</p>}
+    </div>
+  );
+}
+
+function PreviewStat({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {icon}
+        {label}
+      </div>
+      <p className="mt-1 text-2xl font-black text-slate-950">{value}</p>
+    </div>
+  );
+}
+
+function CmsTile({ icon, label }: { icon: ReactNode; label: string }) {
+  return (
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
+      <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-md bg-white text-blue-700 shadow-sm">
+        {icon}
+      </span>
+      <p className="mt-3 text-sm font-semibold text-slate-800">{label}</p>
+    </div>
   );
 }

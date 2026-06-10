@@ -87,6 +87,19 @@ export default function SpeakingPage() {
           </h1>
           <p className="mt-2 max-w-2xl text-slate-600">{t.speaking.subtitle}</p>
 
+          <a
+            href="/speaking/conversation"
+            className="mt-5 flex items-center justify-between gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4 transition hover:border-teal-300 hover:bg-teal-100"
+          >
+            <span>
+              <span className="block font-semibold text-teal-900">{t.conversation.title}</span>
+              <span className="block text-sm text-teal-700">{t.conversation.subtitle}</span>
+            </span>
+            <span className="shrink-0 rounded-md bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white">
+              {t.conversation.start}
+            </span>
+          </a>
+
           <Card className="mt-6">
             <div className="flex flex-wrap gap-2">
               {t.speaking.templates.map((template) => (

@@ -57,7 +57,7 @@ export default function CoursesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t.courses.searchPlaceholder}
-          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-indigo-500 md:col-span-2"
+          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-blue-500 md:col-span-2"
         />
         <select
           value={languageCode}
@@ -67,7 +67,7 @@ export default function CoursesPage() {
             setLevelScale(lang?.levelScale ?? '');
             setLevelCode('');
           }}
-          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-indigo-500"
+          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-blue-500"
         >
           <option value="">{t.courses.allLanguages}</option>
           {languages
@@ -84,7 +84,7 @@ export default function CoursesPage() {
             setLevelScale(e.target.value);
             setLevelCode('');
           }}
-          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-indigo-500"
+          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-blue-500"
         >
           <option value="">{t.courses.allScales}</option>
           {levelScales.map((s) => (
@@ -96,7 +96,7 @@ export default function CoursesPage() {
         <select
           value={levelCode}
           onChange={(e) => setLevelCode(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-indigo-500"
+          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-blue-500"
         >
           <option value="">{t.courses.allLevels}</option>
           {currentLevels.map((l) => (
@@ -108,7 +108,7 @@ export default function CoursesPage() {
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-indigo-500 md:col-span-2"
+          className="rounded-lg border border-slate-300 bg-white/70 px-3 py-2 outline-none focus:border-blue-500 md:col-span-2"
         >
           <option value="">{t.courses.allCategories}</option>
           {categories.map((c) => (

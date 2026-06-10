@@ -88,6 +88,31 @@ body::before {
   background-size: 24px 24px;
 }
 
+/* Sân khấu cho hero 3D: lưới mờ + ánh sáng toả tròn + chiều sâu nhẹ */
+.hero-stage {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(60% 55% at 50% 42%, rgba(37, 99, 235, 0.1), transparent 70%),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px, 26px 26px;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

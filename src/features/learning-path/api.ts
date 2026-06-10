@@ -5,6 +5,8 @@ export interface LearningPathItem {
   id: string;
   status: 'locked' | 'available' | 'completed';
   recommendedReason: string | null;
+  nodeType?: 'lesson' | 'checkpoint' | 'boss_test';
+  skill?: string;
   lesson: Lesson;
 }
 
@@ -15,6 +17,7 @@ export interface LearningPath {
   levelScale: string;
   targetLevel: string;
   items: LearningPathItem[];
+  meta?: { weakSkills: string[]; reviewDueCount: number };
 }
 
 export const learningPathApi = {

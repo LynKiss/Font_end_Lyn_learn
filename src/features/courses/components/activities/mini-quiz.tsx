@@ -96,12 +96,12 @@ export function MiniQuiz({
       <div className="flex items-center gap-4">
         <button onClick={onExit} className="text-2xl text-slate-400 hover:text-slate-700">✕</button>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
-          <motion.div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-blue-500" animate={{ width: `${Math.round((idx / questions.length) * 100)}%` }} />
+          <motion.div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-500" animate={{ width: `${Math.round((idx / questions.length) * 100)}%` }} />
         </div>
         <span className="text-sm font-bold text-slate-500">{idx + 1}/{questions.length}</span>
       </div>
 
-      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-indigo-600">{title}</p>
+      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-blue-600">{title}</p>
 
       <AnimatePresence mode="wait">
         <motion.div key={q.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.2 }} className="mt-3">
@@ -148,7 +148,7 @@ export function MiniQuiz({
               <input value={text} disabled={checked} onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && answerInput()}
                 placeholder={t.player.qTypeHere}
-                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500" />
+                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500" />
               <Button onClick={answerInput} disabled={checked || !text.trim()}>{t.player.qCheck}</Button>
             </div>
           )}

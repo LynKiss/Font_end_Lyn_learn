@@ -54,12 +54,12 @@ export function MatchQuiz({
       <div className="flex items-center gap-4">
         <button onClick={onExit} className="text-2xl text-slate-400 hover:text-slate-700">✕</button>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-violet-500" style={{ width: `${Math.round((matched.size / round.length) * 100)}%` }} />
+          <div className="h-full rounded-full bg-blue-500" style={{ width: `${Math.round((matched.size / round.length) * 100)}%` }} />
         </div>
         <span className="text-sm font-bold text-slate-500">{matched.size}/{round.length}</span>
       </div>
 
-      <p className="mt-6 text-sm font-semibold text-indigo-600">{t.player.qMatchPrompt}</p>
+      <p className="mt-6 text-sm font-semibold text-blue-600">{t.player.qMatchPrompt}</p>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="space-y-2">
@@ -69,7 +69,7 @@ export function MatchQuiz({
               <button key={`w-${i}`} disabled={isMatched} onClick={() => setSelWord(i)}
                 className={`block w-full rounded-lg border px-3 py-3 font-semibold transition ${
                   isMatched ? 'border-emerald-300 bg-emerald-50 text-emerald-700 opacity-60'
-                  : selWord === i ? 'border-indigo-500 bg-indigo-50'
+                  : selWord === i ? 'border-blue-500 bg-blue-50'
                   : 'border-slate-300 hover:bg-slate-50'}`}>
                 {p.word}
               </button>
